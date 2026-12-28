@@ -1,0 +1,92 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ProbeCast.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <SolidColorBrush x:Key="CanvasBrush" Color="#0C1119" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#131B27" />
+    <SolidColorBrush x:Key="RaisedBrush" Color="#1B2534" />
+    <SolidColorBrush x:Key="StrokeBrush" Color="#263143" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#F2F5FA" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="#AAB6C8" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#FFC078" />
+    <SolidColorBrush x:Key="AquaBrush" Color="#77DACA" />
+
+    <!-- Fluent control colors, matched to the panels -->
+    <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+    <SolidColorBrush x:Key="ButtonBackground" Color="#1B2534" />
+    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#263347" />
+    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#16202D" />
+    <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#151D29" />
+    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#334156" />
+    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#465771" />
+    <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="#131B27" />
+    <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="#334156" />
+    <SolidColorBrush x:Key="TextControlBackground" Color="#0E151F" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#0E151F" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#0E151F" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#334156" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#465771" />
+    <SolidColorBrush x:Key="ComboBoxBackground" Color="#0E151F" />
+    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#0E151F" />
+    <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#334156" />
+    <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#465771" />
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#2F9C8C" RegionColor="#0C1119" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource StrokeBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style Selector="TextBlock.secondary">
+      <Setter Property="Foreground" Value="{StaticResource SecondaryBrush}" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style Selector="TextBlock.reading">
+      <Setter Property="FontSize" Value="34" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontFeatures" Value="tnum" />
+      <Setter Property="LetterSpacing" Value="-0.8" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="13,7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="Foreground" Value="#FF9A9A" />
+    </Style>
+    <Style Selector="Button.record">
+      <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="#241708" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="MinHeight" Value="38" />
+    </Style>
+    <Style Selector="Button.record:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#FFD099" />
+      <Setter Property="Foreground" Value="#241708" />
+    </Style>
+    <Style Selector="Button.record:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource RaisedBrush}" />
+      <Setter Property="Foreground" Value="#8694A9" />
+    </Style>
+  </Application.Styles>
+</Application>

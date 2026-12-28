@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ProbeCast"
+        x:Class="ProbeCast.ProbeDiscoveryWindow" x:DataType="local:MainWindowViewModel"
+        Title="Discover probes" Width="480" Height="365" MinHeight="290" MinWidth="360"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource CanvasBrush}">
+  <Grid Margin="22" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+    <TextBlock Text="Nearby Chef iQ probes" Classes="section" />
+    <StackPanel Grid.Row="1" Spacing="4">
+      <TextBlock Text="{Binding BluetoothStatus}" Classes="secondary" TextWrapping="Wrap" />
+      <TextBlock Text="Remove a probe from its charging dock to wake it." TextWrapping="Wrap" />
+    </StackPanel>
+    <Border Grid.Row="2" Classes="panel">
+      <Grid>
+        <TextBlock Text="Waiting for a probe broadcast…" Classes="secondary"
+                   VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="{Binding HasNoProbes}" />
+        <ScrollViewer IsVisible="{Binding !HasNoProbes}">
+          <ItemsControl ItemsSource="{Binding ProbesOnScreen}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="local:ProbeCard">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,4,0,10">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding AddressLabel}" Classes="secondary" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Text="{Binding State}" Foreground="{Binding StateBrush}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+    <StackPanel Grid.Row="3" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+      <Button Content="Retry Bluetooth" Command="{Binding RetryBluetoothCommand}" IsVisible="{Binding NeedsBluetoothRetry}" />
+      <Button Content="Done" Click="Dismiss" />
+    </StackPanel>
+  </Grid>
+</Window>

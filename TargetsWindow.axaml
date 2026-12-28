@@ -1,0 +1,60 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ProbeCast"
+        x:Class="ProbeCast.TargetsWindow" Title="Temperature targets" Width="560"
+        SizeToContent="Height" MaxHeight="680" CanResize="False" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource CanvasBrush}">
+  <Window.Resources>
+    <DataTemplate x:Key="TargetRowTemplate" x:DataType="local:TargetRow">
+      <Border Classes="panel" Padding="14,12" Margin="0,0,0,9">
+        <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,140,140" RowSpacing="8" ColumnSpacing="10">
+          <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+          <TextBlock Grid.Column="1" Text="Low °F" Classes="secondary" VerticalAlignment="Bottom" />
+          <TextBlock Grid.Column="2" Text="High °F" Classes="secondary" VerticalAlignment="Bottom" />
+          <TextBlock Grid.Row="1" Text="Internal" VerticalAlignment="Center" />
+          <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding InternalLow}" AutomationProperties.Name="Internal low" />
+          <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding InternalHigh}" AutomationProperties.Name="Internal high" />
+          <TextBlock Grid.Row="2" Text="Ambient" VerticalAlignment="Center" />
+          <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding AmbientLow}" AutomationProperties.Name="Ambient low" />
+          <NumericUpDown Grid.Row="2" Grid.Column="2" Value="{Binding AmbientHigh}" AutomationProperties.Name="Ambient high" />
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="NumericUpDown">
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="1000" />
+      <Setter Property="Increment" Value="5" />
+      <Setter Property="ClipValueToMinMax" Value="True" />
+      <Setter Property="ShowButtonSpinner" Value="False" />
+      <Setter Property="FormatString" Value="0.#" />
+      <Setter Property="Watermark" Value="None" />
+    </Style>
+  </Window.Styles>
+  <Grid Margin="22" RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="11">
+    <TextBlock Text="Temperature targets" Classes="section" />
+    <StackPanel Grid.Row="1" Spacing="4">
+      <StackPanel Orientation="Horizontal" Spacing="18">
+        <RadioButton x:Name="SharedMode" Content="Same for all probes" GroupName="TargetMode" />
+        <RadioButton x:Name="ProbeMode" Content="Each probe individually" GroupName="TargetMode" />
+      </StackPanel>
+      <TextBlock Text="Leave a box empty if you don't need that limit." Classes="secondary" />
+    </StackPanel>
+    <ScrollViewer Grid.Row="2">
+      <Panel>
+        <ItemsControl x:Name="SharedRows" ItemTemplate="{StaticResource TargetRowTemplate}"
+                      IsVisible="{Binding #SharedMode.IsChecked}" />
+        <StackPanel IsVisible="{Binding #ProbeMode.IsChecked}">
+          <TextBlock x:Name="NoProbes" Text="No probes found yet. Wake a probe, then reopen this window."
+                     Classes="secondary" TextWrapping="Wrap" />
+          <ItemsControl x:Name="ProbeRows" ItemTemplate="{StaticResource TargetRowTemplate}" />
+        </StackPanel>
+      </Panel>
+    </ScrollViewer>
+    <TextBlock x:Name="ErrorText" Grid.Row="3" Foreground="#FF9A9A" TextWrapping="Wrap" IsVisible="False" />
+    <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="8">
+      <Button Content="Cancel" IsCancel="True" Click="Cancel" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+      <Button Grid.Column="1" Content="Save targets" Click="Save" Classes="record" />
+    </Grid>
+  </Grid>
+</Window>

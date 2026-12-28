@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1119">
+  <title>ProbeCast</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-content">
+      <div class="brand"><span>ProbeCast</span></div>
+      <div id="connection" class="connection" role="status" data-state="waiting">Connecting</div>
+    </div>
+  </header>
+
+  <div id="lost-banner" class="lost-banner" hidden>
+    <div class="shell">
+      <p id="lost-title" class="lost-title" role="alert"></p>
+      <p id="lost-detail"></p>
+    </div>
+  </div>
+
+  <main class="shell">
+    <section class="overview" aria-labelledby="cook-title">
+      <div>
+        <h1 id="cook-title">Live cook</h1>
+        <p id="last-update">Waiting for the laptop</p>
+      </div>
+      <p id="probe-count"></p>
+    </section>
+
+    <section aria-label="Live probes" class="probes-section">
+      <p id="no-probes" class="panel empty">Waiting for probe readings.</p>
+      <div id="probes" class="probe-grid"></div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-title">
+      <div class="section-heading chart-heading">
+        <div>
+          <h2 id="chart-title">Temperature over time</h2>
+          <p class="subtle">Last 30 minutes<span id="interval"></span></p>
+        </div>
+        <label class="toggle"><input id="ambient-toggle" type="checkbox" checked> Ambient</label>
+      </div>
+      <div class="chart-key">
+        <ul id="legend" class="legend" aria-label="Probe colors"></ul>
+        <div class="line-key"><span>Internal</span><span id="ambient-key">Ambient</span></div>
+      </div>
+      <div class="plot">
+        <canvas id="chart" role="img" aria-label="Internal and ambient probe temperatures over time"></canvas>
+        <p id="no-chart" class="plot-empty">Waiting for chart samples.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="probe-template">
+    <article class="panel probe">
+      <div class="probe-header">
+        <h3></h3>
+        <span class="probe-state"></span>
+      </div>
+      <dl class="metrics">
+        <div><dt>Internal</dt><dd data-field="food"></dd><dd class="target" data-target="food"></dd></div>
+        <div><dt>Ambient</dt><dd data-field="ambient"></dd><dd class="target" data-target="ambient"></dd></div>
+      </dl>
+      <details>
+        <summary><span data-field="battery"></span><span data-field="signal"></span></summary>
+        <dl class="extra-metrics">
+          <div><dt>Tip 1</dt><dd data-field="tip1"></dd></div>
+          <div><dt>Tip 2</dt><dd data-field="tip2"></dd></div>
+          <div><dt>Tip 3</dt><dd data-field="tip3"></dd></div>
+          <div><dt>Tip 4</dt><dd data-field="tip4"></dd></div>
+          <div><dt>Electronics</dt><dd data-field="electronics"></dd></div>
+        </dl>
+      </details>
+    </article>
+  </template>
+
+  <noscript><p class="shell">Enable JavaScript to see live readings.</p></noscript>
+</body>
+</html>
