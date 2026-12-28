@@ -132,3 +132,7 @@ App settings are kept in `%LOCALAPPDATA%\ProbeCast\settings.json`.
 ## Credits
 
 Probe decoding is based on the packet format documented by [chefiq-ble](https://github.com/Invader444/chefiq-ble). The app is built with [Avalonia](https://avaloniaui.net/) and [QRCoder](https://github.com/codebude/QRCoder).
+
+## License
+
+ProbeCast is available under the [MIT License](LICENSE).
