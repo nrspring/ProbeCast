@@ -151,8 +151,8 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="local:ProbeCard">
-                <Border Classes="panel" MinWidth="296" Padding="16,12" Margin="6,0">
-                  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="9">
+                <Border Classes="panel" MinWidth="296" Padding="16,12" Margin="6,0" BorderBrush="{Binding BorderBrush}">
+                  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="9">
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
                       <Ellipse Width="10" Height="10" Fill="{Binding Brush}" VerticalAlignment="Center" />
                       <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"
@@ -174,11 +174,36 @@
                                    IsVisible="{Binding AmbientTarget, Converter={x:Static ObjectConverters.IsNotNull}}" />
                       </StackPanel>
                     </Grid>
-                    <Border Grid.Row="2" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+                    <!-- Probe drawing: point, shaft with the tip temperatures, collar, handle -->
+                    <Grid Grid.Row="2" Height="28" ColumnDefinitions="30,*,5,46" IsVisible="{Binding HasTips}"
+                          Opacity="{Binding ReadingOpacity}">
+                      <Path Data="M30,0 C15,1 5,8 0,14 C5,20 15,27 30,28 Z" Fill="{StaticResource SteelBrush}" />
+                      <Border Grid.Column="1" Background="{StaticResource SteelBrush}" Margin="-0.5,0">
+                        <ItemsControl ItemsSource="{Binding Tips}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:ProbeTip">
+                              <TextBlock Text="{Binding Temperature}" FontSize="13" FontWeight="SemiBold" FontFeatures="tnum"
+                                         Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                         ToolTip.Tip="{Binding Label}" AutomationProperties.Name="{Binding Label}" />
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </Border>
+                      <Border Grid.Column="2" Background="{Binding Brush}" />
+                      <Border Grid.Column="3" Background="{StaticResource HandleBrush}" CornerRadius="0,9,9,0" />
+                    </Grid>
+                    <Border Grid.Row="4" Background="#2B2A1C" CornerRadius="7" Padding="10,6" IsVisible="{Binding IsWeak}">
+                      <TextBlock Text="⚠ Readings may drop out. Move the laptop closer." Foreground="#FFE066"
+                                 FontSize="12" TextWrapping="Wrap" />
+                    </Border>
+                    <Border Grid.Row="3" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
                       <WrapPanel>
                         <TextBlock Text="{Binding BatterySummary}" Classes="secondary" Margin="0,0,16,0" />
-                        <TextBlock Text="{Binding Signal}" Classes="secondary" Margin="0,0,16,0" />
-                        <TextBlock Text="{Binding Tips}" Classes="secondary" ToolTip.Tip="{Binding Electronics}" />
+                        <TextBlock Text="{Binding Signal}" Foreground="{Binding SignalBrush}" FontSize="12" Margin="0,0,16,0" />
+                        <TextBlock Text="{Binding Electronics}" Classes="secondary" />
                       </WrapPanel>
                     </Border>
                   </Grid>

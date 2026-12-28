@@ -9,6 +9,7 @@
   --aqua: #77daca;
   --blue: #8ac4ff;
   --red: #ff9a9a;
+  --warning: #ffe066;
   font: 16px/1.4 Inter, "Segoe UI", system-ui, sans-serif;
   background: var(--canvas);
   color: var(--ink);
@@ -98,36 +99,51 @@ dt { color: var(--muted); font-size: .82rem; }
 
 .probe[data-stale="true"] .metrics { opacity: .55; }
 
-details { border-top: 1px solid var(--outline); }
-
-summary {
-  display: flex;
+/* The probe: pointed steel shaft holding the tip temperatures, collar in the probe's color, dark handle */
+.probe-drawing {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  gap: 16px;
-  min-height: 42px;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: .82rem;
-  list-style: none;
+  height: 32px;
+  margin-bottom: 12px;
+  padding: 0 51px 0 26px;
+  overflow: hidden;
+  border-radius: 34px 10px 10px 34px / 50% 10px 10px 50%;
+  background: linear-gradient(#33404f, #5a6b7f 30%, #27313e);
+  text-align: center;
 }
 
-summary::-webkit-details-marker { display: none; }
-
-summary::after {
+.probe-drawing::after {
   content: "";
-  width: 7px;
-  height: 7px;
-  margin: -4px 4px 0 auto;
-  border: solid var(--muted);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 51px;
+  border-left: 5px solid var(--probe-color);
+  background: linear-gradient(#0a0d12, #2a313c 30%, #05070a);
 }
 
-details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.probe-drawing dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.extra-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 10px; padding-bottom: 10px; }
+.probe-drawing dd { color: #fff; font-size: .88rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 
-.extra-metrics dd { font-variant-numeric: tabular-nums; }
+.probe[data-stale="true"] .probe-drawing { opacity: .55; }
+
+.probe-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  padding-block: 9px 7px;
+  border-top: 1px solid var(--outline);
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.weak-warning { display: none; margin-bottom: 9px; padding: 7px 10px; border-radius: 8px; background: #2b2a1c; font-size: .85rem; }
+
+.probe.weak { border-color: var(--warning); }
+.probe.weak .weak-warning { display: block; }
+.probe.weak .weak-warning, .probe.weak[data-stale="false"] .probe-state, .probe.weak [data-field="signal"] { color: var(--warning); }
 
 .empty { padding: 32px 16px; text-align: center; color: var(--muted); }
 

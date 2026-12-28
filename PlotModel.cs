@@ -66,7 +66,10 @@ public sealed record PlotModel(DateTimeOffset Start, DateTimeOffset End, IReadOn
     }
 }
 
-public sealed record ProbeCard(ProbeSample Sample, bool IsStale, ProbeTargets Targets)
+public sealed record ProbeTip(string Label, string Temperature);
+
+public sealed record ProbeCard(ProbeSample Sample, bool IsStale, ProbeTargets Targets,
+    int SignalDbm, bool IsWeak)
 {
     public string Name => Sample.ProbeName;
     public string AddressLabel => $"CQ60 · {Sample.Address[^4..]}";
@@ -81,17 +84,26 @@ public sealed record ProbeCard(ProbeSample Sample, bool IsStale, ProbeTargets Ta
     public double ReadingOpacity => IsStale ? 0.55 : 1;
     public string Food => FormatTemperature(Sample.Temperatures.Food);
     public string Ambient => FormatTemperature(Sample.Temperatures.Ambient);
-    public string Tips => "Tips " + string.Join("  ", new[]
-    {
-        Sample.Temperatures.Tip1, Sample.Temperatures.Tip2, Sample.Temperatures.Tip3, Sample.Temperatures.Tip4
-    }.Select(tip => tip is { } value ? $"{ProbeTemperatures.ToFahrenheit(value):F0}°" : "—"));
+    // Shown from the point toward the handle. The sensor order is not documented; tip 4 reads warmest in
+    // use, which fits the end nearest the hot air.
+    public IReadOnlyList<ProbeTip> Tips =>
+    [
+        new("Tip 1, nearest the point", FormatTemperature(Sample.Temperatures.Tip1)),
+        new("Tip 2", FormatTemperature(Sample.Temperatures.Tip2)),
+        new("Tip 3", FormatTemperature(Sample.Temperatures.Tip3)),
+        new("Tip 4, nearest the handle", FormatTemperature(Sample.Temperatures.Tip4))
+    ];
+    public bool HasTips => Sample.Temperatures is not { Tip1: null, Tip2: null, Tip3: null, Tip4: null };
     public string Electronics => $"Electronics {FormatTemperature(Sample.ElectronicsCelsius)}";
     public string BatterySummary => Sample.Battery is { } battery ? $"Battery {battery}%" : "Battery —";
-    public string Signal => $"Signal {Sample.Rssi} dBm";
+    public string Signal => $"Signal {SignalDbm} dBm";
     public string State => IsStale
         ? $"Last reading {Sample.Timestamp.ToLocalTime():h:mm:ss tt}"
-        : "Receiving";
-    public IBrush StateBrush => new SolidColorBrush(Color.Parse(IsStale ? "#A7B1C1" : "#77DACA"));
+        : IsWeak ? "Weak signal" : "Receiving";
+    public IBrush SignalBrush => new SolidColorBrush(Color.Parse(IsWeak ? WarningColor : "#AAB6C8"));
+    public IBrush BorderBrush => new SolidColorBrush(Color.Parse(IsWeak ? WarningColor : "#263143"));
+    private const string WarningColor = "#FFE066";
+    public IBrush StateBrush => new SolidColorBrush(Color.Parse(IsStale ? "#A7B1C1" : IsWeak ? WarningColor : "#77DACA"));
 
     private static string? TargetLabel(TargetBand band, string? status)
     {

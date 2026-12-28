@@ -81,6 +81,7 @@ function renderProbes() {
         element,
         title: element.querySelector("h3"),
         state: element.querySelector(".probe-state"),
+        drawing: element.querySelector(".probe-drawing"),
         foodTarget: element.querySelector('[data-target="food"]'),
         ambientTarget: element.querySelector('[data-target="ambient"]'),
         metrics: Object.fromEntries(Array.from(element.querySelectorAll("[data-field]"))
@@ -92,17 +93,19 @@ function renderProbes() {
 
     card.title.textContent = probe.name;
     card.element.dataset.stale = probe.stale ? "true" : "false";
-    card.state.textContent = probe.stale ? "Last seen " + timeLabel.format(probe.time) : "Receiving";
+    card.element.classList.toggle("weak", probe.weak);
+    card.state.textContent = probe.weak ? "Weak signal" : probe.stale ? "Last seen " + timeLabel.format(probe.time) : "Receiving";
     showTarget(card.foodTarget, probe.foodTarget, probe.foodStatus);
     showTarget(card.ambientTarget, probe.ambientTarget, probe.ambientStatus);
     const values = {
       food: temperature(probe.food),
       ambient: temperature(probe.ambient),
       battery: "Battery " + (probe.battery === null ? "—" : probe.battery + "%"),
-      electronics: temperature(probe.electronics),
+      electronics: "Electronics " + temperature(probe.electronics),
       signal: "Signal " + probe.signal + " dBm"
     };
     probe.tips.forEach((value, index) => { values["tip" + (index + 1)] = temperature(value); });
+    card.drawing.hidden = !probe.tips.some(Number.isFinite);
     for (const [field, value] of Object.entries(values)) card.metrics[field].textContent = value;
   }
 

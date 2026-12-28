@@ -13,7 +13,7 @@ internal sealed record DashboardFrame(string? CookTitle, int PollIntervalSeconds
 }
 
 internal sealed record DashboardProbe(string Id, string Name, long Time, double? Food, double? Ambient,
-    int? Battery, double?[] Tips, double? Electronics, short Signal, bool Stale,
+    int? Battery, double?[] Tips, double? Electronics, int Signal, bool Weak, bool Stale,
     ProbeTargets Targets, string? FoodStatus, string? AmbientStatus, string? FoodTarget, string? AmbientTarget, int Color)
 {
     public static DashboardProbe From(ProbeCard card)
@@ -24,7 +24,7 @@ internal sealed record DashboardProbe(string Id, string Name, long Time, double?
             Fahrenheit(temperatures.Food), Fahrenheit(temperatures.Ambient), sample.Battery,
             [Fahrenheit(temperatures.Tip1), Fahrenheit(temperatures.Tip2), Fahrenheit(temperatures.Tip3),
                 Fahrenheit(temperatures.Tip4)],
-            Fahrenheit(sample.ElectronicsCelsius), sample.Rssi, card.IsStale,
+            Fahrenheit(sample.ElectronicsCelsius), card.SignalDbm, card.IsWeak, card.IsStale,
             card.Targets, card.FoodStatus, card.AmbientStatus, card.FoodTarget, card.AmbientTarget,
             ProbeColors.IndexFor(sample.Address));
     }

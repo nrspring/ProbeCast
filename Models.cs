@@ -17,6 +17,25 @@ public sealed record ProbeSample(string Address, string ProbeName, DateTimeOffse
     ProbeTemperatures Temperatures, int? Battery, double? ElectronicsCelsius, short Rssi,
     int PollIntervalSeconds = 5);
 
+/// <summary>Smooths noisy Bluetooth signal readings and decides when a probe is close to dropping out.</summary>
+internal sealed class SignalMonitor
+{
+    public const int WeakBelow = -85;
+    // The warning clears a little higher than it starts, so it does not flicker around the limit.
+    public const int RecoversAbove = -80;
+    private const double Smoothing = 0.25;
+    private double? _average;
+
+    public bool IsWeak { get; private set; }
+    public int Average => (int)Math.Round(_average ?? 0);
+
+    public void Add(short rssi)
+    {
+        _average = _average is { } average ? average + (rssi - average) * Smoothing : rssi;
+        IsWeak = IsWeak ? _average <= RecoversAbove : _average < WeakBelow;
+    }
+}
+
 public sealed record PollInterval(int Seconds, string Label)
 {
     public TimeSpan Duration => TimeSpan.FromSeconds(Seconds);

@@ -280,7 +280,8 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
                 continue;
 
             bool stale = now - sample.Timestamp > StaleAfter;
-            cards.Add(new ProbeCard(sample, stale, targets.For(sample.Address)));
+            cards.Add(new ProbeCard(sample, stale, targets.For(sample.Address),
+                state.Signal.Average, state.Signal.IsWeak && !stale));
             if (stale)
                 continue;
 
@@ -437,11 +438,13 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         private double? _electronics;
 
         public string Address { get; } = address;
+        public SignalMonitor Signal { get; } = new();
         public DateTimeOffset LastPlottedAt { get; set; }
         public DateTimeOffset LastRecordedAt { get; set; }
 
         public void Update(ProbePacket packet)
         {
+            Signal.Add(packet.Rssi);
             _name = packet.Name ?? _name;
             _battery = packet.Battery ?? _battery;
             _electronics = packet.ElectronicsCelsius ?? _electronics;

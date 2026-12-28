@@ -12,6 +12,17 @@
     <SolidColorBrush x:Key="AccentBrush" Color="#FFC078" />
     <SolidColorBrush x:Key="AquaBrush" Color="#77DACA" />
 
+    <LinearGradientBrush x:Key="SteelBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#33404F" />
+      <GradientStop Offset="0.3" Color="#5A6B7F" />
+      <GradientStop Offset="1" Color="#27313E" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="HandleBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#0A0D12" />
+      <GradientStop Offset="0.3" Color="#2A313C" />
+      <GradientStop Offset="1" Color="#05070A" />
+    </LinearGradientBrush>
+
     <!-- Fluent control colors, matched to the panels -->
     <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
     <SolidColorBrush x:Key="ButtonBackground" Color="#1B2534" />
