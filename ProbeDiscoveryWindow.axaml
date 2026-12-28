@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:ProbeCast"
-        x:Class="ProbeCast.ProbeDiscoveryWindow" x:DataType="local:MainWindowViewModel"
+        x:Class="ProbeCast.ProbeDiscoveryWindow" Icon="/Assets/ProbeCast.ico" x:DataType="local:MainWindowViewModel"
         Title="Discover probes" Width="480" Height="365" MinHeight="290" MinWidth="360"
         WindowStartupLocation="CenterOwner" CanMinimize="False" CanMaximize="False" ShowInTaskbar="False" Background="{StaticResource CanvasBrush}">
   <Grid Margin="22" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">

@@ -1,5 +1,5 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="ProbeCast.WifiSettingsWindow" Title="Wi-Fi casting" Width="420"
+        x:Class="ProbeCast.WifiSettingsWindow" Icon="/Assets/ProbeCast.ico" Title="Wi-Fi casting" Width="420"
         SizeToContent="Height" CanResize="False" CanMinimize="False" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner" Background="{StaticResource CanvasBrush}">
   <StackPanel Margin="22,18" Spacing="12">

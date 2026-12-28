@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace ProbeCast.Data;
 
 internal sealed record AppSettings(string? DatabasePath = null, bool WifiEnabled = false, int WifiPort = 8787,
-    TargetSettings? Targets = null);
+    TargetSettings? Targets = null, CookStopwatch? Stopwatch = null);
 
 internal static class SettingsStore
 {

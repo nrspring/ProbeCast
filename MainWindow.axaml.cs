@@ -77,7 +77,7 @@ public partial class MainWindow : Window
         };
         var confirmation = new Window
         {
-            Title = "Delete saved cook", Width = 405, SizeToContent = SizeToContent.Height, CanResize = false,
+            Title = "Delete saved cook", Icon = Icon, Width = 405, SizeToContent = SizeToContent.Height, CanResize = false,
             CanMinimize = false, ShowInTaskbar = false,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             Content = new StackPanel { Margin = new Avalonia.Thickness(20), Spacing = 15,

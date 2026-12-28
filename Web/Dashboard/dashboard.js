@@ -4,7 +4,7 @@ const colors = ["#ffc078", "#77daca", "#a9baff", "#f6a8d2", "#d2de88", "#8ac4ff"
 const windowMs = 30 * 60 * 1000;
 const ui = Object.fromEntries([
   "connection", "cook-title", "last-update", "interval", "probe-count", "no-probes", "probes",
-  "probe-template", "ambient-toggle", "ambient-key", "legend", "chart", "no-chart", "lost-banner", "lost-title", "lost-detail"
+  "probe-template", "ambient-toggle", "ambient-key", "legend", "chart", "no-chart", "stopwatch-label", "stopwatch-time", "lost-banner", "lost-title", "lost-detail"
 ].map(id => [id, document.getElementById(id)]));
 const timeLabel = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
 const minuteLabel = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
@@ -13,6 +13,7 @@ const points = new Map();
 const colorById = new Map();
 let probes = [];
 let sharedTargets = true;
+let stopwatch = {elapsed: 0, running: false, startedAt: 0};
 let hostTime = 0;
 const silenceMs = 6000;
 const retryMs = 2000;
@@ -35,6 +36,7 @@ function setConnection(state, label) {
 
 function showFrame(frame, freshConnection) {
   if (freshConnection) points.clear();
+  updateStopwatch(frame.stopwatch);
   if (!frame.time) return;
   hostTime = frame.time;
   probes = frame.probes;
@@ -61,6 +63,21 @@ function showFrame(frame, freshConnection) {
   renderProbes();
   updateLegend();
   queueChart();
+}
+
+// Runs locally between frames. Small network delays are ignored so the seconds tick evenly.
+function updateStopwatch({elapsed, running}) {
+  const startedAt = Date.now() - elapsed;
+  if (!running || !stopwatch.running || Math.abs(startedAt - stopwatch.startedAt) > 700) stopwatch = {elapsed, running, startedAt};
+  ui["stopwatch-label"].textContent = !running && elapsed > 0 ? "Stopwatch · paused" : "Stopwatch";
+  showStopwatch();
+}
+
+function showStopwatch() {
+  const total = Math.max(0, Math.floor((stopwatch.running ? Date.now() - stopwatch.startedAt : stopwatch.elapsed) / 1000));
+  const pad = value => String(value).padStart(2, "0");
+  const hours = Math.floor(total / 3600), minutes = Math.floor(total / 60) % 60;
+  ui["stopwatch-time"].textContent = (hours ? hours + ":" + pad(minutes) : minutes) + ":" + pad(total % 60);
 }
 
 function renderProbes() {
@@ -111,7 +128,7 @@ function renderProbes() {
 
   ui["no-probes"].hidden = probes.length > 0;
   const live = probes.filter(probe => !probe.stale).length;
-  ui["probe-count"].textContent = probes.length ? live + (live === 1 ? " probe live" : " probes live") : "";
+  ui["probe-count"].textContent = probes.length ? " · " + live + (live === 1 ? " probe live" : " probes live") : "";
 }
 
 function showTarget(element, text, status) {
@@ -383,6 +400,7 @@ function reconnectNow() {
 document.addEventListener("visibilitychange", reconnectNow);
 window.addEventListener("online", reconnectNow);
 setInterval(checkConnection, 1000);
+setInterval(showStopwatch, 200);
 ui["ambient-toggle"].addEventListener("change", queueChart);
 new ResizeObserver(queueChart).observe(ui.chart);
 connect();

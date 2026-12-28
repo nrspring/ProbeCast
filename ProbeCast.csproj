@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>Assets/ProbeCast.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
@@ -14,6 +15,7 @@
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageReference Include="QRCoder" Version="1.10.0" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <AvaloniaResource Include="Assets/ProbeCast.ico" />
     <EmbeddedResource Include="Web/Dashboard/*" LogicalName="ProbeCast.Dashboard.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

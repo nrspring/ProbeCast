@@ -112,6 +112,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     public async Task InitializeAsync()
     {
         LoadSettings();
+        LoadStopwatch();
         _startedPreviewAt = DateTimeOffset.UtcNow;
         RetryBluetooth();
         _timer.Start();
@@ -318,7 +319,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         _preview.RemoveAll(sample => sample.Timestamp < oldest);
         MaintainDashboard(now);
         if (WifiEnabled)
-            _dashboard.Publish(DashboardFrame.Create(_activeCook?.Title, poll.Seconds, now, cards, _preview, !targets.PerProbe));
+            _dashboard.Publish(DashboardFrame.Create(_activeCook?.Title, poll.Seconds, now, cards, _preview, !targets.PerProbe, _stopwatch));
         if (SelectedCook is null)
             UpdateLivePlot(now);
 
@@ -426,6 +427,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     {
         _disposed = true;
         _timer.Stop();
+        _stopwatchTimer.Stop();
         _scanner.Dispose();
         DashboardQr?.Dispose();
     }

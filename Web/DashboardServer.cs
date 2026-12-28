@@ -95,7 +95,7 @@ internal sealed class DashboardServer : IAsyncDisposable
             context.Response.Headers.XContentTypeOptions = "nosniff";
             context.Response.Headers["Referrer-Policy"] = "no-referrer";
             context.Response.Headers.ContentSecurityPolicy =
-                $"default-src 'none'; script-src 'self'; style-src 'self'; connect-src ws://{address.Authority}; " +
+                $"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src ws://{address.Authority}; " +
                 "base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
             await next(context);
         });
@@ -109,6 +109,7 @@ internal sealed class DashboardServer : IAsyncDisposable
         MapAsset(app, "/", "index.html", "text/html; charset=utf-8");
         MapAsset(app, "/dashboard.css", "dashboard.css", "text/css; charset=utf-8");
         MapAsset(app, "/dashboard.js", "dashboard.js", "application/javascript; charset=utf-8");
+        MapAsset(app, "/icon.png", "icon.png", "image/png");
         app.MapGet("/live", (HttpContext context) => StreamAsync(context, app.Lifetime.ApplicationStopping));
     }
 
@@ -162,6 +163,12 @@ internal sealed class DashboardServer : IAsyncDisposable
                     frame.Time,
                     frame.Probes,
                     frame.SharedTargets,
+                    // Sent as elapsed time because the phone's clock may not match this one.
+                    Stopwatch = new
+                    {
+                        Elapsed = (long)(frame.Stopwatch?.Elapsed(DateTimeOffset.UtcNow).TotalMilliseconds ?? 0),
+                        Running = frame.Stopwatch?.IsRunning ?? false
+                    },
                     Samples = samples
                 }, JsonOptions);
 

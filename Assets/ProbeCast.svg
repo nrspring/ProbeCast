@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ce8d8"/><stop offset="1" stop-color="#35a897"/></linearGradient>
+    <linearGradient id="meat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4796b"/><stop offset="1" stop-color="#d94f4f"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c5d3"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#8d9cb0"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#back)"/>
+  <g fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round">
+    <path d="M356 62 A62 62 0 0 0 350 122"/>
+    <path d="M314 46 A108 108 0 0 0 304 142"/>
+  </g>
+  <g transform="translate(316 262) rotate(38)">
+    <rect x="-16" y="-130" width="32" height="140" fill="url(#steel)"/>
+    <rect x="-21" y="-146" width="42" height="18" rx="4" fill="#ffc078"/>
+    <path d="M-23 -146 V-196 A23 23 0 0 1 23 -196 V-146 Z" fill="#1b2534"/>
+  </g>
+  <path d="M138 214 C168 158 262 146 324 176 C398 210 440 268 424 338 C406 414 326 446 240 436 C152 426 78 392 74 320 C72 268 112 262 138 214 Z" fill="#ffefdc"/>
+  <path d="M162 232 C186 188 262 178 314 204 C374 232 406 280 393 332 C378 390 314 414 243 406 C170 398 108 372 105 316 C103 276 140 272 162 232 Z" fill="url(#meat)"/>
+  <path d="M190 236 C214 216 250 212 278 220" fill="none" stroke="#ffb3a5" stroke-width="15" stroke-linecap="round"/>
+  <g fill="#fd9f98"><ellipse cx="162" cy="338" rx="25" ry="17"/><ellipse cx="330" cy="338" rx="25" ry="17"/></g>
+  <g fill="#2b1a22"><circle cx="198" cy="302" r="22"/><circle cx="294" cy="302" r="22"/></g>
+  <g fill="#fff"><circle cx="205" cy="294" r="8"/><circle cx="301" cy="294" r="8"/></g>
+  <path d="M218 332 Q246 368 274 332" fill="none" stroke="#2b1a22" stroke-width="13" stroke-linecap="round"/>
+</svg>

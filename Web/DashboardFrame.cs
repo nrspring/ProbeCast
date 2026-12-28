@@ -1,15 +1,17 @@
 namespace ProbeCast.Web;
 
 internal sealed record DashboardFrame(string? CookTitle, int PollIntervalSeconds, long Time,
-    DashboardProbe[] Probes, DashboardSample[] Samples, bool SharedTargets = true)
+    DashboardProbe[] Probes, DashboardSample[] Samples, bool SharedTargets = true,
+    CookStopwatch? Stopwatch = null)
 {
     public static DashboardFrame Empty { get; } = new(null, 10, 0, [], []);
 
     public static DashboardFrame Create(string? cookTitle, int pollIntervalSeconds, DateTimeOffset now,
-        IReadOnlyList<ProbeCard> cards, IEnumerable<ProbeSample> preview, bool sharedTargets) =>
+        IReadOnlyList<ProbeCard> cards, IEnumerable<ProbeSample> preview, bool sharedTargets,
+        CookStopwatch stopwatch) =>
         new(cookTitle, pollIntervalSeconds, now.ToUnixTimeMilliseconds(),
             cards.Select(card => DashboardProbe.From(card)).ToArray(),
-            preview.Select(DashboardSample.From).ToArray(), sharedTargets);
+            preview.Select(DashboardSample.From).ToArray(), sharedTargets, stopwatch);
 }
 
 internal sealed record DashboardProbe(string Id, string Name, long Time, double? Food, double? Ambient,
