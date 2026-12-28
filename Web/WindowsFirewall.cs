@@ -6,6 +6,8 @@ using System.Text;
 
 namespace ProbeCast.Web;
 
+internal sealed record FirewallStatus(bool NeedsRule, string Message);
+
 internal static class WindowsFirewall
 {
     private const int Inbound = 1;
@@ -16,7 +18,7 @@ internal static class WindowsFirewall
 
     public static bool ValidPort(int port) => port is >= 1 and <= 65535;
 
-    public static string Check(int port)
+    public static FirewallStatus Check(int port)
     {
         try
         {
@@ -30,17 +32,17 @@ internal static class WindowsFirewall
                     continue;
 
                 if ((bool)policy.BlockAllInboundTraffic[profile])
-                    return "An active Windows Firewall profile blocks all inbound traffic.";
+                    return new(false, "Your firewall is set to block all incoming connections, so other devices can't connect.");
 
                 if ((int)policy.DefaultInboundAction[profile] != Allow)
                     blockingProfiles |= profile;
             }
 
             if (blockingProfiles == 0)
-                return "Windows Firewall defaults allow inbound traffic on active profiles.";
+                return new(false, "Your firewall isn't blocking ProbeCast.");
 
             if ((int)policy.LocalPolicyModifyState != 0)
-                return "An active firewall policy can override local rules.";
+                return new(true, "Your firewall may be managed by a policy that overrides this setting.");
 
             dynamic? rule = FindRule(policy.Rules, RuleName(port));
             if (rule is not null && (bool)rule.Enabled && (int)rule.Action == Allow
@@ -51,14 +53,14 @@ internal static class WindowsFirewall
                 && string.Equals((string?)rule.InterfaceTypes, "Wireless", StringComparison.OrdinalIgnoreCase)
                 && !(bool)rule.EdgeTraversal && ((int)rule.Profiles & blockingProfiles) == blockingProfiles)
             {
-                return $"ProbeCast has a local Wi-Fi firewall rule for port {port}.";
+                return new(false, $"✓ Devices on your Wi-Fi can connect on port {port}.");
             }
 
-            return $"No ProbeCast firewall rule covers port {port} on all active profiles.";
+            return new(true, $"Port {port} isn't open yet, so other devices may not connect. Windows will ask for administrator approval.");
         }
         catch (Exception exception) when (exception is COMException or InvalidOperationException)
         {
-            return $"Could not check Windows Firewall. {exception.Message}";
+            return new(true, $"Could not check Windows Firewall. {exception.Message}");
         }
     }
 

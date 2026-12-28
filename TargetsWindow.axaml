@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:ProbeCast"
         x:Class="ProbeCast.TargetsWindow" Title="Temperature targets" Width="560"
-        SizeToContent="Height" MaxHeight="680" CanResize="False" WindowStartupLocation="CenterOwner"
+        SizeToContent="Height" MaxHeight="680" CanResize="False" CanMinimize="False" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
         Background="{StaticResource CanvasBrush}">
   <Window.Resources>
     <DataTemplate x:Key="TargetRowTemplate" x:DataType="local:TargetRow">
